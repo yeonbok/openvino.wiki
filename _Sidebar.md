@@ -3,7 +3,7 @@
     * [[GPU plugin|GPUPluginDevelopersDocs]]
         * [[Source code structure|GPUPluginStructure]]
             * [[Data structure and overall explanation|Data-structure-and-overall-explanation]] 
-               * [[node|node]] 
+               * [[program_node|program_node]] 
         * [[Simplified workflow|GPUPluginWorkFlow]]
         * [[Memory formats|GPUPluginMemoryFormats]]
         * [[Kernels and kernel selectors|GPUPluginKernels]]
