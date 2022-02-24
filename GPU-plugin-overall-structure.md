@@ -9,6 +9,7 @@ OpenVINO GPU plugin is responsible for:
 7. Actual execution on GPU device.
 
 As Intel GPU Plugin source code structure is shown below:
+```
 - src/plugins/intel_gpu - root GPU plugin folder
  - include/intel_gpu/ - library internal headers
    - graph/ - headers for internal graph representations
@@ -36,13 +37,16 @@ As Intel GPU Plugin source code structure is shown below:
  - thirdparty/
    - rapidjson/ - thirdparty [RapidJSON](https://github.com/Tencent/rapidjson) lib for reading json files (cache.json)
    - onednn_gpu/ - [oneDNN](https://github.com/oneapi-src/oneDNN) submodule which may be used to accelerate some primitives
+```
 
 One last thing that is worth mentioning is functional tests which is located in the following location:
-
+```
 src/tests/functional/plugin/gpu
+```
 Most of the tests are reused across plugins, and each plugin only need to add test instances with some specific parameters.
 
 Shared tests are located here:
-
+```
 src/tests/functional/plugin/shared                        <--- test definitions
 src/tests/functional/plugin/gpu/shared_tests_instances    <--- instances for GPU plugin
+```
