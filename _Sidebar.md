@@ -2,6 +2,8 @@
 * [[Developer documentation|https://github.com/yeonbok/openvino/wiki#developer-documentation]]
     * [[GPU plugin|GPUPluginDevelopersDocs]]
         * [[Source code structure|GPUPluginStructure]]
+            * [[Data structure and overall explanation|Data-structure-and-overall-explanation]] 
+               * [[node|node]] 
         * [[Simplified workflow|GPUPluginWorkFlow]]
         * [[Memory formats|GPUPluginMemoryFormats]]
         * [[Kernels and kernel selectors|GPUPluginKernels]]
