@@ -87,7 +87,7 @@ struct program {
 ...
 };
 ```
-The following major tasks are to be done while building a program.
+The major tasks to be done while building a program are as follows:.
 ([ref](https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/program.cpp#L433))
 * Init graph : Create initial program consisting of program_nodes 
 * Optimization (Major optimizations will be dealt with from another section TBD)  
