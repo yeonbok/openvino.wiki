@@ -5,7 +5,7 @@ There are three levels of abstraction in graph structures being used in the gpu 
 The above figure presents the overall data structures and the more detailed description of each component is to be described in the below sections. 
 
 ## primitive 
-Primitive is the primary representation of operations in gpu plugin. First, the layer operations in the target network are to be created as primitives, which contains basic information about the operation, such as required input, output, attributes, as well as its own id, i.e., primitive_id. Here, primitive_id is unique throughout the graph itself. The implementations of typed_primtives can be found here: https://github.com/openvinotoolkit/openvino/tree/master/src/plugins/intel_gpu/include/intel_gpu/primitives.
+Primitive is the primary representation of operations in gpu plugin. First, the layer operations in the target network are to be created as primitives, each of which contains the basic information about the operation, such as required input, output, attributes, as well as its own id, i.e., primitive_id. Here, primitive_id is unique throughout the graph itself. The implementations of typed_primtives can be found here: https://github.com/openvinotoolkit/openvino/tree/master/src/plugins/intel_gpu/include/intel_gpu/primitives.
 Also you can find the conversion of ngraph::op to gpu primitive for each operation from [here](https://github.com/openvinotoolkit/openvino/tree/master/src/plugins/intel_gpu/src/plugin/ops).
 
 ## topology
