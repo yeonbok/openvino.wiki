@@ -29,8 +29,7 @@ A simple example of creation of a topology is as follows:
                       reorder("reorder", "concat", reorder_layout));
 ```
 
-## program_node
-The implementation :  https://github.com/openvinotoolkit/openvino/blob/master/src/plugins/intel_gpu/src/graph/include/program_node.h <br>
+## program_node <a href="https://github.com/openvinotoolkit/openvino/blob/master/src/plugins/intel_gpu/src/graph/include/program_node.h"> impl </a>
 
 ```cpp
 struct program_node {
@@ -44,7 +43,7 @@ struct program_node {
     std::vector<fused_activation_params> fused_activations;
     std::vector<fused_primitive_desc> fused_prims;
 ...
-}
+};
 ```
 A program is consisting of program_nodes, and program_nodes are created from primitives here: https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/program.cpp#L353
 Basically a program_node contains more information of each operation than a primitive as follows:
@@ -54,8 +53,7 @@ Basically a program_node contains more information of each operation than a prim
 * fused operations : fused operations to this node
 * selected kernels : selected kernel implementation 
 
-## program
-The implementation : https://github.com/openvinotoolkit/openvino/blob/master/src/plugins/intel_gpu/include/intel_gpu/graph/program.hpp  <br>
+## program (<a href="https://github.com/openvinotoolkit/openvino/blob/master/src/plugins/intel_gpu/include/intel_gpu/graph/program.hpp">impl</a>)  <br>
 
 ```cpp
 struct program {
@@ -67,7 +65,7 @@ struct program {
     nodes_ordering processing_order;
     std::unique_ptr<pass_manager> pm;
     std::map<primitive_id, std::shared_ptr<program_node>> nodes_map;
-}
+};
 ```
 The following major tasks are to be done while building a program.
 (https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/program.cpp#L433)
@@ -81,11 +79,25 @@ href="https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8
         * post_optimize_weights : Add reorder for the weights toward preferred formats (as generic nodes) <br>
         * propagate_constants : Transfer and reorder original weight data to the generic_nodes created at post_optimize_weights. Here, note that the constant propagation is doing weight reorder by running actual network (w/ is_internal = true). To this end, a temporal program is created/built/run within this pass. <br>
 
-* Kernel selection and graph compilations <a href="https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/program.cpp#L436"> link </a> Select best kernel for the program_node and collect the kernel source code strings to the kernels_cache. 
+* Kernel selection and graph compilations <a href="https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/program.cpp#L436"> link </a> Select best kernel for the program_node and create the impl (i.e., primitive_impl), and collect the kernel source code strings to the kernels_cache. 
 * Kernel compilation <a href="https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/program.cpp#L451"> link </a> JIT compilation of the collected kernels. Currently 9 kernels are combined as a batch and compiled at a time. Also the batches are compiled in parallel. See https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/runtime/kernels_cache.cpp#L400
 
-## primitive_inst
+## primitive_inst (<a href="https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/include/primitive_inst.h#L63"> impl </a>)
+Primitive_insts comprise a networks. 
 
+```cpp
+class primitive_inst {
+    program_node const& _node;
+    std::unique_ptr<primitive_impl> _impl;
+    std::vector<std::shared_ptr<primitive_inst>> _deps;
+    std::vector<std::shared_ptr<primitive_inst>> _exec_deps;
+    memory::ptr _output;
+    std::vector<memory::cptr> _intermediates_memory;
+
+    event::ptr execute(const std::vector<event::ptr>& events);
+    memory::ptr allocate_output(); 
+};
+```
 
 ## network
 
