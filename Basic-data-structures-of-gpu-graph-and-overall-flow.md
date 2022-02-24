@@ -28,8 +28,7 @@ struct topology{
 };
 ```
 
-A topology is consisting of primitives which are connected each other so that it can present the basic graph. 
-Here the connections in the topology are defined by the specified inputs for the primitives.  
+A topology is consisting of primitives which are connected each other, where the connections are defined by the specified inputs for the primitives.  
 A simple example of creation of a topology is as follows:
 ```cpp
 auto input0 = engine.allocate_memory({data_types::i8, format::bfyx, {1, 1, 8, 3}});
