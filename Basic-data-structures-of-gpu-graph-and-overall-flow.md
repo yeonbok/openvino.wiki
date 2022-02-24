@@ -5,6 +5,13 @@ There are three levels of abstraction in graph structures being used in the gpu 
 The above figure presents the overall data structures and the more detailed description of each component is to be described in the below sections. 
 
 ## primitive 
+```cpp
+struct primitive { 
+    const primitive_id id;
+    padding output_padding;
+    std::vector<primitive_id> input;
+};
+```
 A primitive is the primary representation of an operation in gpu plugin. First, the layer operations in a target network are to be created (or converted) as primitives, each of which contains the basic information about the operation, such as required input, output, attributes, as well as its own id, a.k.a primitive_id. Here, the primitive_id is unique throughout the graph. <br>
 
 The APIs of the available primtives can be found [here](https://github.com/openvinotoolkit/openvino/tree/master/src/plugins/intel_gpu/include/intel_gpu/primitives).<br>
