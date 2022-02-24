@@ -2,7 +2,7 @@
 * [[Developer documentation|https://github.com/yeonbok/openvino/wiki#developer-documentation]]
     * [[GPU plugin|GPU-plugin-developers-docs]]
         * [[Source code structure|GPUPluginStructure]]
-            * [[Data structures of GPU graph]] 
+            * [[Basic data structures of gpu graph and overall flow]] 
         * [[Memory allocation in GPU plugin]]
         * [[Simplified workflow|GPUPluginWorkFlow]]
         * [[Memory formats|GPUPluginMemoryFormats]]
