@@ -1,6 +1,6 @@
 * [[Home|Home]]
 * [[Developer documentation|https://github.com/yeonbok/openvino/wiki#developer-documentation]]
-    * [[GPU plugin|GPUPluginDevelopersDocs]]
+    * [[GPU plugin|GPU-plugin-developers-docs]]
         * [[Source code structure|GPUPluginStructure]]
             * [[Data structures of GPU graph]] 
         * [[Memory allocation in GPU plugin]]
