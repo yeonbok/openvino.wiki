@@ -7,9 +7,11 @@ The above figure presents the overall data structures and the more detailed desc
 ## primitive 
 ```cpp
 struct primitive { 
+...
     const primitive_id id;
     padding output_padding;
     std::vector<primitive_id> input;
+...
 };
 ```
 A primitive is the primary representation of an operation in gpu plugin. First, the layer operations in a target network are to be created (or converted) as primitives, each of which contains the basic information about the operation, such as required input, output, attributes, as well as its own id, a.k.a primitive_id. Here, the primitive_id is unique throughout the graph. <br>
@@ -20,7 +22,9 @@ Also, you can find the conversion of ngraph::op to gpu primitive for each operat
 ## topology
 ```cpp
 struct topology{
+...
     std::map<primitive_id, std::shared_ptr<primitive>> _primitives;
+...
 };
 ```
 
@@ -72,6 +76,7 @@ Basically a program_node contains more information of each operation than a prim
 
 ```cpp
 struct program {
+...
     uint32_t prog_id = 0;
     engine& _engine;
     std::unique_ptr<kernels_cache> _kernels_cache;
@@ -80,6 +85,7 @@ struct program {
     nodes_ordering processing_order;
     std::unique_ptr<pass_manager> pm;
     std::map<primitive_id, std::shared_ptr<program_node>> nodes_map;
+...
 };
 ```
 The following major tasks are to be done while building a program.
@@ -101,6 +107,7 @@ Primitive_insts comprise a networks.
 
 ```cpp
 class primitive_inst {
+...
     program_node const& _node;
     std::unique_ptr<primitive_impl> _impl;
     std::vector<std::shared_ptr<primitive_inst>> _deps;
@@ -110,6 +117,7 @@ class primitive_inst {
 
     event::ptr execute(const std::vector<event::ptr>& events);
     memory::ptr allocate_output(); 
+...
 };
 ```
 In addition to the program_node, a primitive_inst has memories not only its output memory but also intermediate memories for some kernels. 
@@ -125,6 +133,7 @@ For example, if you want to allocate a memory object to the device memory, then 
 ## network (<a href="https://github.com/openvinotoolkit/openvino/blob/master/src/plugins/intel_gpu/include/intel_gpu/graph/network.hpp">impl</a>)
 ```cpp
 struct network {
+...
     program::ptr _program;
     stream::ptr _stream;
     std::unique_ptr<memory_pool> _memory_pool;
