@@ -1,10 +1,62 @@
+## Overall graph data structure
+![image](https://user-images.githubusercontent.com/25142117/155496169-9c7ba251-2180-4387-adc9-f7e4137a99eb.png)
 
-![image](https://user-images.githubusercontent.com/25142117/155467447-bcabe0d7-f9d0-487e-83cc-253b69ec8586.png)
+There are three levels of abstraction in graph structure being used in gpu plugin : topology, program, network. <br>
+The overview of the essential data structures are presented in <a href="https://user-images.githubusercontent.com/25142117/155496169-9c7ba251-2180-4387-adc9-f7e4137a99eb.png">graphs</a>, and the more detailed description of each component is given below. 
 
+## primitive 
+Primitive is the primary representation of operations in gpu plugin. First, the layer operations in the target network are to be created as primitives, which contains basic information about the operation, such as required input, output, attributes, as well as its own id, i.e., primitive_id. Here, primitive_id is unique throughout the graph itself. The implementations of typed_primtives can be found here: https://github.com/openvinotoolkit/openvino/tree/master/src/plugins/intel_gpu/include/intel_gpu/primitives.
+Also you can find the conversion of ngraph::op to gpu primitive for each operation from here: https://github.com/openvinotoolkit/openvino/tree/master/src/plugins/intel_gpu/src/plugin/ops.
 
 ## topology
+Topology is consisting of primitives which are connected each other so that it can present the basic graph. 
+Here the connections in the topology are defined by the specified inputs for the primitives.  
+A simple example of creation of a topology is as follows:
+```cpp
+    auto input0 = engine.allocate_memory({data_types::i8, format::bfyx, {1, 1, 8, 3}});
+    auto input1 = engine.allocate_memory({data_types::i8, format::bfyx, {1, 1, 8, 3}});
+    layout reorder_layout(data_types::i8, format::yxfb, {7, 2, 2, 1});
+    topology topology(input_layout("input0", input0->get_layout()),
+                      input_layout("input1", input1->get_layout()),
+                      pooling("pool0 /*primitive_id of this pooling*/", "input0 /*primitive_id of input primitive for pool0*/", pooling_mode::max, {1, 1, 2, 2}, {1, 1, 1, 1}),
+                      pooling("pool1", "input1", pooling_mode::max, {1, 1, 2, 2}, {1, 1, 1, 1}),
+                      concatenation("concat",
+                                    {"pool0", "pool1"},
+                                    concatenation::concatenation_axis::along_f,
+                                    data_types::i8,
+                                    "",
+                                    padding{{0, 0, 0, 0}, 0}),
+                      reorder("reorder", "concat", reorder_layout));
+```
+
+## program_node
+The implementation :  https://github.com/openvinotoolkit/openvino/blob/master/src/plugins/intel_gpu/src/graph/include/program_node.h <br>
+
+```cpp
+struct program_node {
+...
+    program& myprog;
+    std::unique_ptr<primitive_impl> selected_impl;
+    layout output_layout;
+    std::vector<program_node*> dependencies;
+    std::list<program_node*> users;
+    std::set<primitive_id> memory_dependencies;
+    std::vector<fused_activation_params> fused_activations;
+    std::vector<fused_primitive_desc> fused_prims;
+...
+}
+```
+A program is consisting of program_nodes, and program_nodes are created from primitives here: https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/program.cpp#L353
+Basically a program_node contains more information of each operation than a primitive as follows:
+* layout : output layout of the program_node. (impl: https://github.com/openvinotoolkit/openvino/blob/master/src/plugins/intel_gpu/include/intel_gpu/runtime/layout.hpp)
+* dependencies : a list of program_nodes that the program_node uses there output as its input
+* memory dependencies : a list of program nodes that the memory life time of their output is overlaps that of the program_node
+* fused operations : fused operations to this node
+* selected kernels : selected kernel implementation 
 
 ## program
+The implementation : https://github.com/openvinotoolkit/openvino/blob/master/src/plugins/intel_gpu/include/intel_gpu/graph/program.hpp  <br>
+
 ```cpp
 struct program {
     uint32_t prog_id = 0;
@@ -18,8 +70,7 @@ struct program {
 }
 ```
 
-## program_node
+## primitive_inst
 
 ## network
 
-## primitive_inst
