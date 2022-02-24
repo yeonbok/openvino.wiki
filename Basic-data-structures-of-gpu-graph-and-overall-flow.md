@@ -67,7 +67,7 @@ A program is consisting of program_nodes, and program_nodes are created from pri
 Basically a program_node contains the following information:
 * layout : output layout of the program_node. ([impl](https://github.com/openvinotoolkit/openvino/blob/master/src/plugins/intel_gpu/include/intel_gpu/runtime/layout.hpp))
 * dependencies : a list of program_nodes whose outputs are to be used by the program_node as the inputs 
-* memory dependencies : a list of program_nodes the life time of the outputs of them overlaps with that of the program_node
+* memory dependencies : a list of program_nodes the live ranges of the outputs of them overlaps with that of the program_node
 * fused operations : fused operations to this node
 * selected kernels : selected kernel implementation 
 
