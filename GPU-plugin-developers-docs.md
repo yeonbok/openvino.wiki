@@ -3,6 +3,7 @@
 GPU plugin in [OpenVINO toolkit](https://github.com/openvinotoolkit/openvino) supports inference on Intel® GPUs starting from Gen8 architecture.
 
 - [[Source code structure|GPUPluginStructure]]
+- [[Data structure and overall explanation]]
 - [[Simplified workflow|GPUPluginWorkFlow]]
 - [[Memory formats|GPUPluginMemoryFormats]]
 - [[Kernels and kernel selectors|GPUPluginKernels]]
