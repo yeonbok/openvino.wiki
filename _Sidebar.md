@@ -5,7 +5,7 @@
             * [[program_node|program_node]] 
             * [[primitive_instance|primitive_instance]] 
             * [[program]]
-            * [[newtork]]
+            * [[network]]
         * [[Simplified workflow|GPUPluginWorkFlow]]
         * [[Memory formats|GPUPluginMemoryFormats]]
         * [[Kernels and kernel selectors|GPUPluginKernels]]
