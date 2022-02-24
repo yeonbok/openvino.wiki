@@ -18,6 +18,12 @@ The APIs of the available primtives can be found [here](https://github.com/openv
 Also, you can find the conversion of ngraph::op to gpu primitive for each operation from [here](https://github.com/openvinotoolkit/openvino/tree/master/src/plugins/intel_gpu/src/plugin/ops).
 
 ## topology
+```cpp
+struct topology{
+    std::map<primitive_id, std::shared_ptr<primitive>> _primitives;
+};
+```
+
 A topology is consisting of primitives which are connected each other so that it can present the basic graph. 
 Here the connections in the topology are defined by the specified inputs for the primitives.  
 A simple example of creation of a topology is as follows:
