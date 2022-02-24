@@ -6,7 +6,7 @@ The overview of the essential data structures are presented in <a href="https://
 
 ## primitive 
 Primitive is the primary representation of operations in gpu plugin. First, the layer operations in the target network are to be created as primitives, which contains basic information about the operation, such as required input, output, attributes, as well as its own id, i.e., primitive_id. Here, primitive_id is unique throughout the graph itself. The implementations of typed_primtives can be found here: https://github.com/openvinotoolkit/openvino/tree/master/src/plugins/intel_gpu/include/intel_gpu/primitives.
-Also you can find the conversion of ngraph::op to gpu primitive for each operation from here: https://github.com/openvinotoolkit/openvino/tree/master/src/plugins/intel_gpu/src/plugin/ops.
+Also you can find the conversion of ngraph::op to gpu primitive for each operation from [here](https://github.com/openvinotoolkit/openvino/tree/master/src/plugins/intel_gpu/src/plugin/ops).
 
 ## topology
 Topology is consisting of primitives which are connected each other so that it can present the basic graph. 
@@ -45,15 +45,15 @@ struct program_node {
 ...
 };
 ```
-A program is consisting of program_nodes, and program_nodes are created from primitives here: https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/program.cpp#L353
+A program is consisting of program_nodes, and program_nodes are created from primitives [here](https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/program.cpp#L353): 
 Basically a program_node contains more information of each operation than a primitive as follows:
-* layout : output layout of the program_node. (impl: https://github.com/openvinotoolkit/openvino/blob/master/src/plugins/intel_gpu/include/intel_gpu/runtime/layout.hpp)
+* layout : output layout of the program_node. ([impl](https://github.com/openvinotoolkit/openvino/blob/master/src/plugins/intel_gpu/include/intel_gpu/runtime/layout.hpp))
 * dependencies : a list of program_nodes that the program_node uses there output as its input
 * memory dependencies : a list of program nodes that the memory life time of their output is overlaps that of the program_node
 * fused operations : fused operations to this node
 * selected kernels : selected kernel implementation 
 
-## program (<a href="https://github.com/openvinotoolkit/openvino/blob/master/src/plugins/intel_gpu/include/intel_gpu/graph/program.hpp">impl</a>)  <br>
+## program ([impl](https://github.com/openvinotoolkit/openvino/blob/master/src/plugins/intel_gpu/include/intel_gpu/graph/program.hpp))  <br>
 
 ```cpp
 struct program {
@@ -68,19 +68,18 @@ struct program {
 };
 ```
 The following major tasks are to be done while building a program.
-(https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/program.cpp#L433)
+([ref](https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/program.cpp#L433))
 * Init graph : Create initial program consisting of program_nodes 
 * Optimization (Major optimizations will be dealt with from another section TBD)  
-   * pre-optimization <a href="https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/program.cpp#L474"> link </a>: Optimizations done before graph_compilation. Notable passes are as follows: 
+   * pre-optimization ([link](https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/program.cpp#L474)): Optimizations done before graph_compilation. Notable passes are as follows: 
         * prepare_primitive_fusing : decision of fusing 
         * reorder_inputs : decision of preferred layout / impl (ocl vs onednn) and adding reorders w.r.t the decision
-   * post-optimization <a 
-href="https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/program.cpp#L437"> link </a> Optimizations done before graph_compilation <br>
+   * post-optimization ([link](https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/program.cpp#L437)) Optimizations done before graph_compilation <br>
         * post_optimize_weights : Add reorder for the weights toward preferred formats (as generic nodes) <br>
         * propagate_constants : Transfer and reorder original weight data to the generic_nodes created at post_optimize_weights. Here, note that the constant propagation is doing weight reorder by running actual network (w/ is_internal = true). To this end, a temporal program is created/built/run within this pass. <br>
 
-* Kernel selection and graph compilations <a href="https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/program.cpp#L436"> link </a> Select best kernel for the program_node and create the impl (i.e., primitive_impl), and collect the kernel source code strings to the kernels_cache. 
-* Kernel compilation <a href="https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/program.cpp#L451"> link </a> JIT compilation of the collected kernels. Currently 9 kernels are combined as a batch and compiled at a time. Also the batches are compiled in parallel. See https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/runtime/kernels_cache.cpp#L400
+* Kernel selection and graph compilations ([link](https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/program.cpp#L436)) : Select best kernel for the program_node and create the impl (i.e., primitive_impl), and collect the kernel source code strings to the kernels_cache. 
+* Kernel compilation ([link](https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/program.cpp#L451)): JIT compilation of the collected kernels. Currently 9 kernels are combined as a batch and compiled at a time. Also the batches are compiled in parallel. See https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/runtime/kernels_cache.cpp#L400
 
 ## primitive_inst (<a href="https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/include/primitive_inst.h#L63"> impl </a>)
 Primitive_insts comprise a networks. 
@@ -122,12 +121,12 @@ struct network {
     void allocate_primitives();
 };
 ```
-A network is built by allocating primitives and set dependencies among them (<a href="https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/network.cpp#L259">link</a>. 
+A network is built by allocating primitives and set dependencies among them ([link](https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/network.cpp#L259)). 
 
-The major process that are to be done while a networks is executed are as follows (<a href="https://github.com/openvinotoolkit/openvino/blob/3de428c7139fef69e37b406c3490c26b67b48026/src/plugins/intel_gpu/src/graph/network.cpp#L663">impl</a>)
-* set arguments of the primitives (i.e., set the <a href="https://github.com/openvinotoolkit/openvino/blob/master/src/plugins/intel_gpu/include/intel_gpu/runtime/kernel_args.hpp"> kernel_arguments</a>) required for running the kernels such as input/output memory address)
+The major process that are to be done while a networks is executed are as follows ([impl]( https://github.com/openvinotoolkit/openvino/blob/3de428c7139fef69e37b406c3490c26b67b48026/src/plugins/intel_gpu/src/graph/network.cpp#L663))
+* set arguments of the primitives (i.e., set the [kernel_args](https://github.com/openvinotoolkit/openvino/blob/master/src/plugins/intel_gpu/include/intel_gpu/runtime/kernel_args.hpp) required for running the kernels such as input/output memory address)
 
-The major 
+* execute primitives 
 
 
 
