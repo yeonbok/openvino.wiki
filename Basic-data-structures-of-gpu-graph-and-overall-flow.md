@@ -102,6 +102,11 @@ In addition to the program_node, a primitive_inst has memories not only its outp
 * Allocating output memory : Output memory of a primitive_inst is allocated at the time of creation of the primitive_inst (<a href="https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/primitive_inst.cpp#L210"> impl </a>), except the cases when the output is reusing input memory or the node is a mutable data used as a 2nd output. The temporal output tensors are allocated from memory pool so that the memory can be reused when it is not needed. On the other hands, constants data retain the own memory so that they can be shared by multiple streams. More descriptions about memory pool will be given by dedicated section (TBD).
 * Allocating intermediate memory (<a href="https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/primitive_inst.cpp#L215"> impl </a>): Some kernels requires intermediate memories other than input/output memories such as <a href="https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/kernel_selector/core/actual_kernels/detection_output/detection_output_kernel_ref.cpp#L155"> detection_output </a>). The allocation happens after all primitive_insts are finished (<a href="https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/network.cpp#L592">link</a>). 
 
+Note that there is a restriction on memory allocation by a driver: 
+- Allocation of a memory object should not exceed the available memory 
+- Total allocation of memory objects to a kernel should not exceed the available memory
+For example, if you want to allocate a memory object to the device memory, then the above restrictions should be met for the available device memory. Otherwise, the memory object should be allocated to host memory. 
+
 ## network (<a href="https://github.com/openvinotoolkit/openvino/blob/master/src/plugins/intel_gpu/include/intel_gpu/graph/network.hpp">impl</a>)
 ```cpp
 struct network {
