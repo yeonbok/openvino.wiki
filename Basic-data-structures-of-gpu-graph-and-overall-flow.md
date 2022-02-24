@@ -69,7 +69,7 @@ Basically a program_node contains the following information:
 * dependencies : a list of program_nodes whose outputs are to be used by the program_node as the inputs 
 * memory dependencies : a list of program_nodes the live ranges of the outputs of them overlaps with that of the program_node
 * fused operations : fused operations to this node
-* selected kernels : selected kernel implementation 
+* selected impls : primitive_impl with selected kernel 
 
 ## program ([impl](https://github.com/openvinotoolkit/openvino/blob/master/src/plugins/intel_gpu/include/intel_gpu/graph/program.hpp))  <br>
 
