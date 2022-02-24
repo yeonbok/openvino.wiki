@@ -1,3 +1,6 @@
+Historically GPU plugin was built on top of standalone [clDNN library](https://github.com/intel/clDNN) for DNNs inference on Intel® GPUs,
+but at some point clDNN became a part of OpenVINO, so now it's a part of overall GPU plugin code.
+
 OpenVINO GPU plugin is responsible for:
 
 1. IE Plugin API implementation.
