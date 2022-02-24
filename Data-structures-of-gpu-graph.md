@@ -71,7 +71,7 @@ struct program {
 ```
 The following major tasks are to be done while building a program.
 (https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/program.cpp#L433)
-* init graph : Create initial program consisting of program_nodes 
+* Init graph : Create initial program consisting of program_nodes 
 * Optimization (Major optimizations will be dealt with from another section TBD)  
    * pre-optimization <a href="https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/program.cpp#L474"> link </a>: Optimizations done before graph_compilation. Notable passes are as follows: 
         * prepare_primitive_fusing : decision of fusing 
@@ -81,8 +81,8 @@ href="https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8
         * post_optimize_weights : Add reorder for the weights toward preferred formats (as generic nodes) <br>
         * propagate_constants : Transfer and reorder original weight data to the generic_nodes created at post_optimize_weights. Here, note that the constant propagation is doing weight reorder by running actual network (w/ is_internal = true). To this end, a temporal program is created/built/run within this pass. <br>
 
-* Kernel selection and graph compilations <a href="https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/program.cpp#L436"> link </a>
-* Kernel compilation <a href="https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/program.cpp#L451"> link </a>
+* Kernel selection and graph compilations <a href="https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/program.cpp#L436"> link </a> Select best kernel for the program_node and collect the kernel source code strings to the kernels_cache. 
+* Kernel compilation <a href="https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/program.cpp#L451"> link </a> JIT compilation of the collected kernels. Currently 9 kernels are combined as a batch and compiled at a time. Also the batches are compiled in parallel. See https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/runtime/kernels_cache.cpp#L400
 
 ## primitive_inst
 
