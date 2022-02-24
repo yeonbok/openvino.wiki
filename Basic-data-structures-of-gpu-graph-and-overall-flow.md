@@ -98,6 +98,36 @@ class primitive_inst {
     memory::ptr allocate_output(); 
 };
 ```
+In addition to the program_node, a primitive_inst has memories not only its output memory but also intermediate memories for some kernels. 
 
-## network
+* Allocating output memory : Output memory of a primitive_inst is allocated at the time of creation of the primitive_inst (<a href="https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/primitive_inst.cpp#L210"> impl </a>), except the cases when the output is reusing input memory or the node is a mutable data used as a 2nd output. The temporal output tensors are allocated from memory pool so that the memory can be reused when it is not needed. On the other hands, constants data retain the own memory so that they can be shared by multiple streams. More descriptions about memory pool will be given by dedicated section (TBD).
+* Allocating intermediate memory (<a href="https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/primitive_inst.cpp#L215"> impl </a>): Some kernels requires intermediate memories other than input/output memories such as <a href="https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/kernel_selector/core/actual_kernels/detection_output/detection_output_kernel_ref.cpp#L155"> detection_output </a>). The allocation happens after all primitive_insts are finished (<a href="https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/network.cpp#L592">link</a>). 
+
+## network (<a href="https://github.com/openvinotoolkit/openvino/blob/master/src/plugins/intel_gpu/include/intel_gpu/graph/network.hpp">impl</a>)
+```cpp
+struct network {
+    program::ptr _program;
+    stream::ptr _stream;
+    std::unique_ptr<memory_pool> _memory_pool;
+    std::map<primitive_id, std::shared_ptr<primitive_inst>> _primitives;
+    std::vector<std::shared_ptr<primitive_inst>> _inputs;
+    std::vector<std::shared_ptr<primitive_inst>> _outputs;
+    std::list<std::shared_ptr<primitive_inst>> _exec_order;
+    std::list<std::shared_ptr<primitive_inst>> _data_outputs;
+    std::unordered_map<primitive_id, event::ptr> _events;
+    output_chains_map _output_chains;
+...
+    std::map<primitive_id, network_output> execute(const std::vector<event::ptr>& dependencies = {});
+    void set_arguments();
+    void allocate_primitives();
+};
+```
+A network is built by allocating primitives and set dependencies among them (<a href="https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/network.cpp#L259">link</a>. 
+
+The major process that are to be done while a networks is executed are as follows (<a href="https://github.com/openvinotoolkit/openvino/blob/3de428c7139fef69e37b406c3490c26b67b48026/src/plugins/intel_gpu/src/graph/network.cpp#L663">impl</a>)
+* set arguments of the primitives (i.e., set the <a href="https://github.com/openvinotoolkit/openvino/blob/master/src/plugins/intel_gpu/include/intel_gpu/runtime/kernel_args.hpp"> kernel_arguments</a>) required for running the kernels such as input/output memory address)
+
+The major 
+
+
 
