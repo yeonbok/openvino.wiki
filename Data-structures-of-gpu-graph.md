@@ -69,8 +69,13 @@ struct program {
     std::map<primitive_id, std::shared_ptr<program_node>> nodes_map;
 }
 ```
+The following major tasks are to be done at program level
+* Optimization
+* Kernel selection 
+* Compilation 
 
 ## primitive_inst
+
 
 ## network
 
