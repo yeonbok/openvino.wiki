@@ -1,3 +1,5 @@
+* [[Home|Home]]
+* [[Developer documentation|https://github.com/openvinotoolkit/openvino/wiki#developer-documentation]]
     * [[GPU plugin|GPUPluginDevelopersDocs]]
         * [[Source code structure|GPUPluginStructure]]
         * [[Simplified workflow|GPUPluginWorkFlow]]
