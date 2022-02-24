@@ -87,9 +87,9 @@ struct program {
 ...
 };
 ```
-The major tasks to be done while building a program are as follows:.
+The major tasks to be done while building a program are as follows:
 ([ref](https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/program.cpp#L433))
-* Init graph : Create initial program consisting of program_nodes 
+* Init graph : Create an initial program consisting of program_nodes built from a given topology 
 * Optimization (Major optimizations will be dealt with from another section TBD)  
    * pre-optimization ([link](https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/program.cpp#L474)): Optimizations done before graph_compilation. Notable passes are as follows: 
         * prepare_primitive_fusing : decision of fusing 
