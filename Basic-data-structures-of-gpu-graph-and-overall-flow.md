@@ -22,20 +22,20 @@ A topology is consisting of primitives which are connected each other so that it
 Here the connections in the topology are defined by the specified inputs for the primitives.  
 A simple example of creation of a topology is as follows:
 ```cpp
-    auto input0 = engine.allocate_memory({data_types::i8, format::bfyx, {1, 1, 8, 3}});
-    auto input1 = engine.allocate_memory({data_types::i8, format::bfyx, {1, 1, 8, 3}});
-    layout reorder_layout(data_types::i8, format::yxfb, {7, 2, 2, 1});
-    topology topology(input_layout("input0", input0->get_layout()),
-                      input_layout("input1", input1->get_layout()),
-                      pooling("pool0 /*primitive_id of this pooling*/", "input0 /*primitive_id of input primitive for pool0*/", pooling_mode::max, {1, 1, 2, 2}, {1, 1, 1, 1}),
-                      pooling("pool1", "input1", pooling_mode::max, {1, 1, 2, 2}, {1, 1, 1, 1}),
-                      concatenation("concat",
-                                    {"pool0", "pool1"},
-                                    concatenation::concatenation_axis::along_f,
-                                    data_types::i8,
-                                    "",
-                                    padding{{0, 0, 0, 0}, 0}),
-                      reorder("reorder", "concat", reorder_layout));
+auto input0 = engine.allocate_memory({data_types::i8, format::bfyx, {1, 1, 8, 3}});
+auto input1 = engine.allocate_memory({data_types::i8, format::bfyx, {1, 1, 8, 3}});
+layout reorder_layout(data_types::i8, format::yxfb, {7, 2, 2, 1});
+topology topology(input_layout("input0", input0->get_layout()),
+                  input_layout("input1", input1->get_layout()),
+                  pooling("pool0 /*primitive_id of this pooling*/", "input0 /*primitive_id of input primitive for pool0*/", pooling_mode::max, {1, 1, 2, 2}, {1, 1, 1, 1}),
+                  pooling("pool1", "input1", pooling_mode::max, {1, 1, 2, 2}, {1, 1, 1, 1}),
+                  concatenation("concat",
+                                {"pool0", "pool1"},
+                                concatenation::concatenation_axis::along_f,
+                                data_types::i8,
+                                "",
+                                padding{{0, 0, 0, 0}, 0}),
+                  reorder("reorder", "concat", reorder_layout));
 ```
 
 ## program_node <a href="https://github.com/openvinotoolkit/openvino/blob/master/src/plugins/intel_gpu/src/graph/include/program_node.h"> impl </a>
