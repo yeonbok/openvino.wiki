@@ -1,7 +1,7 @@
 ## Overall graph data structure
 ![image](https://user-images.githubusercontent.com/25142117/155993571-51fa4f14-b527-41d1-b291-18aa18edc726.png)
 There are three levels of abstraction in graph structures being used in the gpu plugin : topology, program, network. <br>
-The above figure presents the overall data structures. 
+The above [figure](https://user-images.githubusercontent.com/25142117/155993571-51fa4f14-b527-41d1-b291-18aa18edc726.png) presents the overall data structures. 
 First, the target network should be presented as a corresponding topology, which is consisting of primitives and there connections. 
 Then the topology is to be converted to a program, which is consisting of program_nodes corresponding to the original primitives and their connections. 
 Here, the majority of the optimizations on the network graph are performed at program level. 
