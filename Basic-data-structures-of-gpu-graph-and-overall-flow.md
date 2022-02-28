@@ -2,7 +2,16 @@
 ![image](https://user-images.githubusercontent.com/25142117/155953299-0cc6bc04-af7b-41fd-8d2d-9cb1a2a556ab.png)
 
 There are three levels of abstraction in graph structures being used in the gpu plugin : topology, program, network. <br>
-The above figure presents the overall data structures and the more detailed description of each component is to be described in the below sections. 
+The above figure presents the overall data structures. 
+First, the target network should be presented as a corresponding topology, which is consisting of primitives and there connections. 
+Then the topology is to be converted to a program, which is consisting of program_nodes corresponding to the original primitives and their connections. 
+Here, the majority of the optimizations on the network graph are performed at program level. 
+Also the actual kernel implementation of gpu kernels and the compilation of the kernel source codes are decided at this level of abstraction, each of which are stored in primitive_impl and kernels_cache respectively. 
+Once the program is finalized, then the network is built from the program, which is consisting of primitive instances (a.k.a primitive_inst) that contains the required memory allocations for the kernels. 
+Then finally we can run the network by running the network::execute().
+
+The more detailed description of each component is to be described in the below sections. 
+
 
 ## primitive 
 ```cpp
