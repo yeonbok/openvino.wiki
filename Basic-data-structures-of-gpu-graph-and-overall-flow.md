@@ -18,6 +18,7 @@ The more detailed description of each component is to be described in the below 
 struct primitive { 
 ...
     const primitive_id id;
+    const primitive_type* type;
     padding output_padding;
     std::vector<primitive_id> input;
 ...
