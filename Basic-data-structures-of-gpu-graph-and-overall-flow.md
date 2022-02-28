@@ -24,7 +24,7 @@ struct primitive {
 ...
 };
 ```
-A primitive is the primary representation of an operation in gpu plugin. First, the layer operations in a target network are to be created (or converted) as primitives, each of which contains the basic information about the operation, such as required input, output, attributes, as well as its own id, a.k.a primitive_id. Here, the primitive_id is unique throughout the graph. <br>
+A primitive is the primary representation of an operation in gpu plugin, which comprises a graph structure, i.e., the topology. A primitive is to be created for a layer operation in a target network and holds the basic information about the operation, such as required input, output, attributes, as well as its own id, a.k.a primitive_id. Here, the primitive_id is unique string for a primitive throughout the processing. <br>
 
 The APIs of the available primtives can be found [here](https://github.com/openvinotoolkit/openvino/tree/master/src/plugins/intel_gpu/include/intel_gpu/primitives).<br>
 
@@ -44,7 +44,7 @@ struct topology{
 };
 ```
 
-A topology is consisting of primitives which are connected each other, where the connections are defined by the specified inputs for the primitives.  
+A topology is a graph structure consisting of primitives which are connected each other, where the connections are defined by the specified inputs for the primitives.  
 A simple example of creation of a topology is as follows:
 ```cpp
 auto input0 = engine.allocate_memory({data_types::i8, format::bfyx, {1, 1, 8, 3}});
