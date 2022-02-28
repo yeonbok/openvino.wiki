@@ -44,8 +44,9 @@ struct topology{
 };
 ```
 
-A topology is a graph structure consisting of primitives which are connected each other, where the connections are defined by the specified inputs for the primitives.  
-A simple example of creation of a topology is as follows:
+A topology is a graph structure consisting of primitives and their connections. Here a connection is defined by input primitives assigned to a primitive.  
+
+A simple example of creation of a topology, which is consting of two poolings, one concatenation of the poolings, and a reorder primitive, is shown as follows:
 ```cpp
 auto input0 = engine.allocate_memory({data_types::i8, format::bfyx, {1, 1, 8, 3}});
 auto input1 = engine.allocate_memory({data_types::i8, format::bfyx, {1, 1, 8, 3}});
@@ -63,7 +64,9 @@ topology topology(input_layout("input0", input0->get_layout()),
                   reorder("reorder", "concat", reorder_layout));
 ```
 
-## program_node <a href="https://github.com/openvinotoolkit/openvino/blob/master/src/plugins/intel_gpu/src/graph/include/program_node.h"> impl </a>
+In the above example, "pool0" is the primitive_id of the first pooling, and "input0" is the primitive id of the input primitive of it. The latter parameters such as pooling_mode::max, {1, 1, 2, 2}, {1, 1, 1, 1} are other properties for pooling primitive, pooling_mode, tensor size, stride, respectively.
+
+## program_node [impl](https://github.com/openvinotoolkit/openvino/blob/master/src/plugins/intel_gpu/src/graph/include/program_node.h)
 
 ```cpp
 struct program_node {
