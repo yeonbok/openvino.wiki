@@ -107,7 +107,7 @@ struct program {
 ...
 };
 ```
-The major tasks to be done while building a program are as follows:
+The major tasks that are done while building a program are as follows:
 ([ref](https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/program.cpp#L433))
 * Init graph : Create an initial program consisting of program_nodes built from a given topology 
 * Optimization (Major optimizations will be dealt with from another section TBD)  
@@ -122,7 +122,7 @@ The major tasks to be done while building a program are as follows:
 * Kernel compilation ([link](https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/program.cpp#L451)): JIT compilation of the collected kernels. Currently 9 kernels are combined as a batch and compiled at a time. Also the batches are compiled in parallel. See https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/runtime/kernels_cache.cpp#L400
 
 ## primitive_inst (<a href="https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/include/primitive_inst.h#L63"> impl </a>)
-Primitive_insts comprise a networks. 
+
 
 ```cpp
 class primitive_inst {
@@ -139,7 +139,8 @@ class primitive_inst {
 ...
 };
 ```
-In addition to the program_node, a primitive_inst has memory objects such as output memory objects and intermediate memory objects.
+Once all processing at a program level is finished, a network is to be built from the program. 
+primitive_inst is the basic component comprising a network. Each primitive_inst object is still associated to the corresponding  program_node and holds the required memory objects, such as output memory objects and intermediate memory objects to be used by that node.
 
 * Allocating output memory : An output memory of a primitive_inst is allocated at the creation of the primitive_inst (<a href="https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/primitive_inst.cpp#L210"> impl </a>), except the cases when the output is reusing input memory or the node is a mutable data used as a 2nd output. The temporal output tensors are allocated from memory pool so that the memory can be reused when it is not needed. On the other hands, constants data retain the own memory so that they can be shared by multiple streams. More descriptions about memory pool will be given by dedicated section (TBD).
 * Allocating intermediate memory (<a href="https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/primitive_inst.cpp#L215"> impl </a>): Some kernels requires intermediate memories other than input/output memories such as <a href="https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/kernel_selector/core/actual_kernels/detection_output/detection_output_kernel_ref.cpp#L155"> detection_output </a>). The allocation happens after all primitive_insts are finished (<a href="https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/network.cpp#L592">link</a>). 
