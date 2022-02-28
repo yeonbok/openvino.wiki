@@ -28,7 +28,7 @@ A primitive is the primary representation of an operation in gpu plugin. First, 
 
 The APIs of the available primtives can be found [here](https://github.com/openvinotoolkit/openvino/tree/master/src/plugins/intel_gpu/include/intel_gpu/primitives).<br>
 
-An example creation of primitive:
+An example creation of a arg_max_min primitive:
 ```cpp
 cldnn::arg_max_min top_k_prim = cldnn::arg_max_min("top_k", { "input" }, arg_max_min::max, top_k, arg_max_min::y, arg_max_min::sort_by_values, false, "", padding(), data_types::f32);
 ```
