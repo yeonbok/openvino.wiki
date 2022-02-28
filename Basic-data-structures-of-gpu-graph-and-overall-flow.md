@@ -1,5 +1,5 @@
 ## Overall graph data structure
-![image](https://user-images.githubusercontent.com/25142117/155953299-0cc6bc04-af7b-41fd-8d2d-9cb1a2a556ab.png)
+![image](https://user-images.githubusercontent.com/25142117/155981324-bb4836bc-83d3-40a6-b1ab-424726d21db4.png)
 
 There are three levels of abstraction in graph structures being used in the gpu plugin : topology, program, network. <br>
 The above figure presents the overall data structures. 
