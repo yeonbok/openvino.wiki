@@ -66,7 +66,7 @@ topology topology(input_layout("input0", input0->get_layout()),
 
 In the above example, "pool0" is the primitive_id of the first pooling, and "input0" is the primitive id of the input primitive of it. The latter parameters such as pooling_mode::max, {1, 1, 2, 2}, {1, 1, 1, 1} are other properties for pooling primitive, pooling_mode, tensor size, stride, respectively.
 
-## program_node [impl](https://github.com/openvinotoolkit/openvino/blob/master/src/plugins/intel_gpu/src/graph/include/program_node.h)
+## program_node ([impl](https://github.com/openvinotoolkit/openvino/blob/master/src/plugins/intel_gpu/src/graph/include/program_node.h))
 
 ```cpp
 struct program_node {
