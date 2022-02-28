@@ -82,7 +82,8 @@ struct program_node {
 ...
 };
 ```
-A program is consisting of program_nodes, and program_nodes are created from primitives [here](https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/program.cpp#L353): 
+A program is consisting of program_nodes which are created from primitives. [link](https://github.com/openvinotoolkit/openvino/blob/4c01d6c50c6d314373dffd2a8ddbc294011b2508/src/plugins/intel_gpu/src/graph/program.cpp#L353). The creation is done by a factory of each primitive type, i.e., primitive_type, which is associated to each primitive as type. 
+
 Basically a program_node contains the following information:
 * layout : output layout of the program_node. ([impl](https://github.com/openvinotoolkit/openvino/blob/master/src/plugins/intel_gpu/include/intel_gpu/runtime/layout.hpp))
 * dependencies : a list of program_nodes whose outputs are to be used by the program_node as the inputs 
