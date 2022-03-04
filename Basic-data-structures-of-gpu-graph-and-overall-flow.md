@@ -4,7 +4,7 @@
 There are three levels of abstraction in graph structures being used in the gpu plugin : topology, program, network. <br>
 The above [figure](https://user-images.githubusercontent.com/25142117/156685475-9b31ddfd-3b00-47e8-a801-57f94c820215.png) presents the overall data structures. 
 
-First, the target network should be presented as a corresponding topology, which is consisting of primitives and there connections. It can be regarded as a simple graph structure representing the original network.  
+First, the original model should be presented as a corresponding topology, which is consisting of primitives and there connections. It can be regarded as a simple graph structure representing the original model.  
 
 Then the topology is to be converted to a program, which is consisting of program_nodes corresponding to the original primitives and their connections. 
 Here, the majority of the transformation and optimizations on the network graph are performed at program level. 
@@ -29,7 +29,7 @@ struct primitive {
 ...
 };
 ```
-A primitive is the primary representation of an operation in gpu plugin, which comprises a graph structure, i.e., the topology. A primitive is to be created for a layer operation in a target network and holds the basic information about the operation, such as required input, output, attributes, as well as its own id, a.k.a primitive_id. Here, the primitive_id is a unique string id assigned to each primitive throughout the processing. <br>
+A primitive is the primary representation of an operation in gpu plugin, which comprises a graph structure, i.e., the topology. A primitive is to be created for a layer operation in the original model and holds the basic information about the operation, such as required input, output, attributes, as well as its own id, a.k.a primitive_id. Here, the primitive_id is a unique string id assigned to each primitive throughout the processing. <br>
 
 The APIs of the available primtives can be found [here](https://github.com/openvinotoolkit/openvino/tree/master/src/plugins/intel_gpu/include/intel_gpu/primitives).<br>
 
