@@ -3,11 +3,16 @@
 
 There are three levels of abstraction in graph structures being used in the gpu plugin : topology, program, network. <br>
 The above [figure](https://user-images.githubusercontent.com/25142117/155995149-d82839cd-4c37-4c81-9c3f-abe55f68562a.png) presents the overall data structures. 
-First, the target network should be presented as a corresponding topology, which is consisting of primitives and there connections. 
+
+First, the target network should be presented as a corresponding topology, which is consisting of primitives and there connections. It can be regarded as a simple graph structure representing the original network.  
+
 Then the topology is to be converted to a program, which is consisting of program_nodes corresponding to the original primitives and their connections. 
-Here, the majority of the optimizations on the network graph are performed at program level. 
-Also the actual kernel implementation of gpu kernels and the compilation of the kernel source codes are decided at this level of abstraction, each of which are stored in primitive_impl and kernels_cache respectively. 
-Once the program is finalized, then the network is built from the program, which is consisting of primitive instances (a.k.a primitive_inst) that contains the required memory allocations for the kernels. 
+Here, the majority of the transformation and optimizations on the network graph are performed at program level. 
+Also the primitive_impl is created at this stage which stores the kernels for each program_node and  required information to run the kernels such as work group sizes and kernel arguments, etc. The final source code of the kernels are decided and compiled at this stage, too.
+Note that a program is common for streams, i.e., there is only one program created for all streams. 
+
+Once the program is finalized, then the network is built from the program for each stream. 
+A network is consisting of primitive instances (a.k.a primitive_inst) that contains the required memory allocations for the kernels. 
 Then finally we can run the network by running the network::execute().
 
 The more detailed description of each component is to be described in the below sections. 
