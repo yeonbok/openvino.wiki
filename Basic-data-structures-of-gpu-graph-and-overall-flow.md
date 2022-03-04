@@ -7,7 +7,7 @@ The above [figure](https://user-images.githubusercontent.com/25142117/156685475-
 First, the original model should be presented as a corresponding topology, which is consisting of primitives and there connections. It can be regarded as a simple graph structure representing the original model.  
 
 Then the topology is to be converted to a program, which is consisting of program_nodes corresponding to the original primitives and their connections. 
-Here, the majority of the transformation and optimizations on the network graph are performed at program level. 
+Here, the majority of the transformation and optimizations are performed on the program.
 Also the primitive_impl is created at this stage which stores the kernels for each program_node and  required information to run the kernels such as work group sizes and kernel arguments, etc. The final source code of the kernels are decided and compiled at this stage, too.
 Note that a program is common for streams, i.e., there is only one program created for all streams. 
 
