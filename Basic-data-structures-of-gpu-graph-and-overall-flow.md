@@ -1,18 +1,18 @@
 ## Overall graph data structure
 ![image](https://user-images.githubusercontent.com/25142117/156685475-9b31ddfd-3b00-47e8-a801-57f94c820215.png)
 
-There are three levels of abstraction in the graph structures being used in the gpu plugin : topology, program, network. <br>
+There are three levels of abstraction in the graph structures being used in the gpu plugin : *topology*, *program*, *network*. <br>
 The above [figure](https://user-images.githubusercontent.com/25142117/156685475-9b31ddfd-3b00-47e8-a801-57f94c820215.png) presents the overall data structures. 
 
-First, the original model should be presented as a corresponding topology, which is consisting of primitives and there connections. It can be regarded as a simple graph structure representing the original model.  
+First, the original model should be presented as a corresponding *topology*, which is consisting of primitives and there connections. It can be regarded as a simple graph structure representing the original model.  
 
-Then the topology is to be converted to a program, which is consisting of program_nodes corresponding to the original primitives and their connections. 
-Here, the majority of the transformation and optimizations are performed on the program.
-Also, the primitive_impl is created for each program_node at this stage, which holds the selected kernels for each program_node and the required information to run the kernels such as work group sizes and kernel arguments, etc. The final source code of the kernels are decided and compiled at this stage, too.
-Note that a program is common for the streams, i.e., there is only one program created for all the streams. 
+Then the topology is to be converted to a *program*, which is consisting of *program_nodes* corresponding to the original primitives and their connections. 
+Here, the majority of the transformation and optimizations are performed on the *program*.
+Also, the *primitive_impl* is created for each *program_node* at this stage, which holds the selected kernels for each *program_node* and the required information to run the kernels such as work group sizes and kernel arguments, etc. The final source code of the kernels are decided and compiled at this stage, too.
+Note that a *program* is common for the streams, i.e., there is only one *program* created for all the streams. 
 
-Once the program is finalized, then the network is built from the program for each stream. 
-A network is consisting of primitive instances (a.k.a primitive_inst) that contains the required memory allocations for the kernels. 
+Once the *program* is finalized, then the network is built from the *program* for each stream. 
+A network is consisting of primitive instances (a.k.a *primitive_inst*) that contains the required memory allocations for the kernels. 
 Then finally we can run the network by running the network::execute().
 
 The more detailed description of each component is to be described in the below sections. 
@@ -29,7 +29,7 @@ struct primitive {
 ...
 };
 ```
-A primitive is the primary representation of an operation in gpu plugin, which comprises a graph structure, i.e., the topology. A primitive is to be created for a layer operation in the original model and holds the basic information about the operation, such as required input, output, attributes, as well as its own id, a.k.a primitive_id. Here, the primitive_id is a unique string id assigned to each primitive throughout the processing. <br>
+A *primitive* is the primary representation of an operation in gpu plugin, which comprises a graph structure, i.e., the *topology*. A *primitive* is to be created for a layer operation in the original model and holds the basic information about the operation, such as required input, output, attributes, as well as its own id, a.k.a *primitive_id*. Here, the *primitive_id* is a unique string id assigned to each *primitive* throughout the processing. <br>
 
 The APIs of the available primtives can be found [here](https://github.com/openvinotoolkit/openvino/tree/master/src/plugins/intel_gpu/include/intel_gpu/primitives).<br>
 
@@ -38,7 +38,7 @@ An example creation of a arg_max_min primitive:
 cldnn::arg_max_min top_k_prim = cldnn::arg_max_min("top_k", { "input" }, arg_max_min::max, top_k, arg_max_min::y, arg_max_min::sort_by_values, false, "", padding(), data_types::f32);
 ```
 
-In GPU plugin, the primitives are converted from ngraph operations, which can be found [here](https://github.com/openvinotoolkit/openvino/tree/master/src/plugins/intel_gpu/src/plugin/ops).
+In GPU plugin, the *primitives* are converted from ngraph operations, which can be found [here](https://github.com/openvinotoolkit/openvino/tree/master/src/plugins/intel_gpu/src/plugin/ops).
 
 ## topology
 ```cpp
@@ -49,7 +49,7 @@ struct topology{
 };
 ```
 
-A topology is a graph structure consisting of primitives and their connections. Here a connection is defined by input primitives assigned to a primitive.  
+A *topology* is a graph structure consisting of *primitives* and their connections. Here a connection is defined by input primitives assigned to a primitive.  
 
 A simple example of creation of a topology, which is consting of two poolings, one concatenation of the poolings, and a reorder primitive, is shown as follows:
 ```cpp
@@ -69,7 +69,7 @@ topology topology(input_layout("input0", input0->get_layout()),
                   reorder("reorder", "concat", reorder_layout));
 ```
 
-In the above example, "pool0" is the primitive_id of the first pooling, and "input0" is the primitive id of the input primitive of it. The latter parameters such as pooling_mode::max, {1, 1, 2, 2}, {1, 1, 1, 1} are other properties for pooling primitive, pooling_mode, tensor size, stride, respectively.
+In the above example, "pool0" is the *primitive_id* of the first pooling, and "input0" is the *primitive_id* of the input primitive of it. The latter parameters such as pooling_mode::max, {1, 1, 2, 2}, {1, 1, 1, 1} are other properties for pooling primitive, pooling_mode, tensor size, stride, respectively.
 
 ## program_node ([impl](https://github.com/openvinotoolkit/openvino/blob/master/src/plugins/intel_gpu/src/graph/include/program_node.h))
 
