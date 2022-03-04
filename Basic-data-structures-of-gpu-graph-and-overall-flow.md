@@ -94,7 +94,7 @@ Basically a program_node holds the following information which is to be decided 
 * dependencies : a list of program_nodes whose outputs are used by the current program_node as the inputs 
 * memory dependencies : a list of program_nodes, the live ranges of the outputs of them overlaps with that of the current program_node
 * fused operations : fused operations to the current program_node
-* selected impl : The primitive_impl obeject which holds the information for the selected kernel. Also this object has the methods to set kernel arguments for a primitive_inst and execute the kernel by enqueueing it to the command queue. 
+* selected impl : The primitive_impl obeject which holds the information for the selected kernel required to run it, such as the selected kernels, work group size, etc. Also this object has the methods to set kernel arguments for a primitive_inst and execute the kernel by enqueueing it to the command queue. 
 
 ## program ([impl](https://github.com/openvinotoolkit/openvino/blob/master/src/plugins/intel_gpu/include/intel_gpu/graph/program.hpp))  <br>
 
