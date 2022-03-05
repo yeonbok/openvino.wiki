@@ -11,7 +11,7 @@ Here, the majority of the transformation and optimizations are performed on the 
 Also, the *primitive_impl* is created for each *program_node* at this stage, which holds the selected kernels for each *program_node* and the required information to run the kernels such as work group sizes and kernel arguments, etc. The final source code of the kernels are decided and compiled at this stage, too.
 Note that a *program* is common for the streams, i.e., there is only one *program* created for all the streams. 
 
-Once the *program* is finalized, then the network is built from the *program* for each stream. 
+Once the *program* is finalized, then the *network* is built from the *program* for each stream. 
 A network is consisting of primitive instances (a.k.a *primitive_inst*) that contains the required memory allocations for the kernels. 
 Then finally we can run the network by running the network::execute().
 
