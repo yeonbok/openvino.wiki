@@ -21,4 +21,9 @@ GPU_Debug: Allocate 14873856 bytes of usm_device allocation type (current=595002
 ...
 ```
 
+The major allocation done in GPU plugin can be categorized as follows: 
+* Constant memory allocation 
+* Output memory allocation 
+* Intermediate memory allocation 
+
 ## Memory reuse in GPU plugin 
