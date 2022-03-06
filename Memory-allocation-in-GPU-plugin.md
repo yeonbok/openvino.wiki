@@ -1,5 +1,5 @@
 ## Memory allocation in GPU plugin
-GPU plugin supports 4 types of memory allocation as follows. Here "usm_" types refer to the allocation type using the Intel Unified Shared Memor (USM) extension for OpenCL. For more detailed explanation about the USM extension, refer to [this](https://www.khronos.org/registry/OpenCL/extensions/intel/cl_intel_unified_shared_memory.html) page. 
+GPU plugin supports 4 types of memory allocation as follows. Here "usm_" allocation types are the allocation using Intel Unified Shared Memory (USM) extension for OpenCL. For more detailed explanation about the USM extension, refer to [this](https://www.khronos.org/registry/OpenCL/extensions/intel/cl_intel_unified_shared_memory.html) page. 
 * cl_mem : Standard OpenCL cl_mem allocation
 * usm_host : Allocated in host memory and accessible by all of them. Not migratable.
 * usm_shared : Allocated in host and devices and accessible by all of them. The memories are automatically migrated on demand.
