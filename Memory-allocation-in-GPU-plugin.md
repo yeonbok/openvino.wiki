@@ -1,12 +1,10 @@
-## Available memories in GPU plugin 
+## Memory allocation in GPU plugin
 GPU plugin supports 4 types of memory allocation as follows. Here "usm_" types refer to the allocation type using the Intel Unified Shared Memor (USM) extension for OpenCL. For more detailed explanation about the USM extension, refer to [this](https://www.khronos.org/registry/OpenCL/extensions/intel/cl_intel_unified_shared_memory.html) page. 
 * cl_mem : Standard OpenCL cl_mem allocation
 * usm_host : Allocated in host memory and accessible by all of them. Not migratable.
 * usm_shared : Allocated in host and devices and accessible by all of them. The memories are automatically migrated on demand.
 * usm_device : Allocated in device memory and accessible only by the device which owns the memory. Not migratable.
 
-
-## Memory allocation in GPU plugin 
 In GPU plugin, actual allocation for each allocation types is be done through [engine::allocate_memory](https://github.com/openvinotoolkit/openvino/blob/de47a3b4a4ba1f8464b85a665c4d58403e0d16b8/src/plugins/intel_gpu/include/intel_gpu/runtime/engine.hpp#L51) which
 calls the corresponding memory object wrapper for each allocation type: [gpu_buffer](https://github.com/openvinotoolkit/openvino/blob/de47a3b4a4ba1f8464b85a665c4d58403e0d16b8/src/plugins/intel_gpu/src/runtime/ocl/ocl_memory.cpp#L35), [gpu_usm](https://github.com/openvinotoolkit/openvino/blob/de47a3b4a4ba1f8464b85a665c4d58403e0d16b8/src/plugins/intel_gpu/src/runtime/ocl/ocl_memory.cpp#L291). 
 
