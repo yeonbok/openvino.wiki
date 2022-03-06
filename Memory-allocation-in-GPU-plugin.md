@@ -1,10 +1,17 @@
 ## Memory allocation in GPU plugin
+### Allocation types
 GPU plugin supports 4 types of memory allocation as follows. Here "usm_" allocation types are the allocation using Intel Unified Shared Memory (USM) extension for OpenCL. For more detailed explanation about the USM extension, refer to [this](https://www.khronos.org/registry/OpenCL/extensions/intel/cl_intel_unified_shared_memory.html) page. 
 * cl_mem : Standard OpenCL cl_mem allocation
 * usm_host : Allocated in host memory and accessible by all of them. Not migratable.
 * usm_shared : Allocated in host and devices and accessible by all of them. The memories are automatically migrated on demand.
 * usm_device : Allocated in device memory and accessible only by the device which owns the memory. Not migratable.
 
+Note that there are following restrictions on a memory allocation by a driver:
+
+* Allocation of a memory object should not exceed the available memory size obtained from CL_DEVICE_GLOBAL_MEM_SIZE
+* Total allocation of memory objects to a kernel (i.e., the sum of inputs, intermediate buffers, outputs of the kernel) should not exceed the available memory. For example, if you want to allocate a memory object to the device memory, the above restrictions should be met for the available device memory. Otherwise, the memory object should be allocated to host memory.
+
+### Memory allocation API
 In GPU plugin, actual allocation for each allocation types is be done through [engine::allocate_memory](https://github.com/openvinotoolkit/openvino/blob/de47a3b4a4ba1f8464b85a665c4d58403e0d16b8/src/plugins/intel_gpu/include/intel_gpu/runtime/engine.hpp#L51) which
 calls the corresponding memory object wrapper for each allocation type: [gpu_buffer](https://github.com/openvinotoolkit/openvino/blob/de47a3b4a4ba1f8464b85a665c4d58403e0d16b8/src/plugins/intel_gpu/src/runtime/ocl/ocl_memory.cpp#L35), [gpu_usm](https://github.com/openvinotoolkit/openvino/blob/de47a3b4a4ba1f8464b85a665c4d58403e0d16b8/src/plugins/intel_gpu/src/runtime/ocl/ocl_memory.cpp#L291). 
 
@@ -18,10 +25,11 @@ GPU_Debug: Allocate 44236800 bytes of usm_host allocation type (current=16220641
 GPU_Debug: Allocate 14873856 bytes of usm_device allocation type (current=59500236; max=59500236)
 ...
 ```
-
+### Allocated memory objects
 The major allocation done in GPU plugin can be categorized as follows: 
-* Constant memory allocation 
-* Output memory allocation 
-* Intermediate memory allocation 
+* Constant memory allocation: In GPU plugin, constant data are hold by _data_ primitive and the memory objects are [allocated](https://github.com/openvinotoolkit/openvino/blob/de47a3b4a4ba1f8464b85a665c4d58403e0d16b8/src/plugins/intel_gpu/src/plugin/ops/constant.cpp#L181) at the creation of the topology. At that time, the required data are copied from the corresponding blob in ngraph. After all transformation in program is finished and is the user of those memories are GPU operation and the GPU has device memory, then those constants are to be [transferred](https://github.com/openvinotoolkit/openvino/blob/de47a3b4a4ba1f8464b85a665c4d58403e0d16b8/src/plugins/intel_gpu/src/graph/program.cpp#L457) to device memory. Note that constant data are shared within batches and streams.
+* Output memory allocation: A memory object to store the output result of each primitive is created at the creation of each primitive_inst ([link](https://github.com/openvinotoolkit/openvino/blob/de47a3b4a4ba1f8464b85a665c4d58403e0d16b8/src/plugins/intel_gpu/src/graph/primitive_inst.cpp#L263)), unless its output is reusing the input memory or the node is a mutable data to be used as a 2nd output. 
 
-## Memory reuse in GPU plugin 
+* Intermediate memory allocation: Internal buffer of kernels. 
+
+## Memory pool 
