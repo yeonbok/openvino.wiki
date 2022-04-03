@@ -38,4 +38,5 @@ In GPU plugin, multiple memory objects can be allocated at same address when the
     * basic_memory_dependencies : Assuming an in-order-queue execution, this pass adds dependencies to a program_node, which are deduced by checking its direct input and output nodes only.
     * oooq_memory_dependencies : Assuming an out-of-order-queue execution, this pass adds dependencies to all pair of program_nodes that can potentially be executed at the same time.
 2. Memory pool
+
 GPU plugin can use a memory_pool that returns a requested memory object obtained either by allocating newly or reusing from the already allocated memories. The memory_pool decides whether to reuse the allocated memory or not utilizing the memory dependencies set by the above two passes. 
