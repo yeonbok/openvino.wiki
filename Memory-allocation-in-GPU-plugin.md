@@ -25,6 +25,8 @@ GPU_Debug: Allocate 44236800 bytes of usm_host allocation type (current=16220641
 GPU_Debug: Allocate 14873856 bytes of usm_device allocation type (current=59500236; max=59500236)
 ...
 ```
+Here, `current` denotes the total allocate memory amount at that moment while `max` denotes the peak memory allocation until that moment. 
+
 ### Allocated memory objects
 The typical memory allocation performed in the GPU plugin can be categorized as follows: 
 * `Constant memory allocation`: In GPU plugin, constant data are held by the `data` primitives and the required memory objects are [allocated](https://github.com/openvinotoolkit/openvino/blob/de47a3b4a4ba1f8464b85a665c4d58403e0d16b8/src/plugins/intel_gpu/src/plugin/ops/constant.cpp#L181) and assigned at the creation of the data primitive. First, it is allocated on the host memory and the constant data are copied from the corresponding blob in ngraph. Once all the transformation and optimization processes in `cldnn::program` is finished and the user nodes of those data are known as the GPU operations using the device memory, then the memory is reallocated on the device memory and the constants data are copied to there (i.e., [transferred](https://github.com/openvinotoolkit/openvino/blob/de47a3b4a4ba1f8464b85a665c4d58403e0d16b8/src/plugins/intel_gpu/src/graph/program.cpp#L457)). Note that constant data are shared within batches and streams.
