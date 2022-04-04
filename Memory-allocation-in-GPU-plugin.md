@@ -6,7 +6,7 @@ GPU plugin supports 4 types of memory allocation as below. Note that the prefix 
 * usm_shared : Allocated in host and devices and accessible by all of them. The memories are automatically migrated on demand.
 * usm_device : Allocated in device memory and accessible only by the device which owns the memory. Not migratable.
 
-Note that there are following restrictions on a memory allocation by a driver:
+Note that there are a few restrictions on a memory allocation from the drvier:
 
 * Allocation of a memory object should not exceed the available memory size obtained from CL_DEVICE_GLOBAL_MEM_SIZE
 * Total allocation of memory objects to a kernel (i.e., the sum of inputs, intermediate buffers, outputs of the kernel) should not exceed the available memory. For example, if you want to allocate a memory object to the device memory, the above restrictions should be met for the available device memory. Otherwise, the memory object should be allocated to host memory.
