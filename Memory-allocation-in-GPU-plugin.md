@@ -25,7 +25,7 @@ GPU_Debug: Allocate 44236800 bytes of usm_host allocation type (current=16220641
 GPU_Debug: Allocate 14873856 bytes of usm_device allocation type (current=59500236; max=59500236)
 ...
 ```
-Here, `current` denotes the total allocated memory amount at that moment while `max` denotes the peak memory allocation until that moment. 
+Here, `current` denotes the total allocated memory amount at that moment while `max` denotes the peak record of the total memory allocation until that moment. 
 
 ### Allocated memory objects
 The typical memory allocation performed in the GPU plugin can be categorized as follows: 
