@@ -1,15 +1,15 @@
 ## Memory allocation in GPU plugin
 ### Allocation types
-GPU plugin supports 4 types of memory allocation as below. Note that the prefix "usm_" indicates the allocation type using Intel Unified Shared Memory (USM) extension for OpenCL. For more detailed information about the USM extension, refer to [this](https://www.khronos.org/registry/OpenCL/extensions/intel/cl_intel_unified_shared_memory.html) page. 
-* cl_mem : Standard OpenCL cl_mem allocation
-* usm_host : Allocated in host memory and accessible by all of them. Not migratable.
-* usm_shared : Allocated in host and devices and accessible by all of them. The memories are automatically migrated on demand.
-* usm_device : Allocated in device memory and accessible only by the device which owns the memory. Not migratable.
+GPU plugin supports 4 types of memory allocation as below. Note that the prefix `usm_` indicates the allocation type using Intel Unified Shared Memory (USM) extension for OpenCL. For more detailed information about the USM extension, refer to [this](https://www.khronos.org/registry/OpenCL/extensions/intel/cl_intel_unified_shared_memory.html) page. 
+* `cl_mem` : Standard OpenCL cl_mem allocation
+* `usm_host` : Allocated in host memory and accessible by all of them. Not migratable.
+* `usm_shared` : Allocated in host and devices and accessible by all of them. The memories are automatically migrated on demand.
+* `usm_device` : Allocated in device memory and accessible only by the device which owns the memory. Not migratable.
 
 Note that there are a few restrictions on a memory allocation from the drvier:
 
-* Allocation of a memory object should not exceed the available memory size obtained from CL_DEVICE_GLOBAL_MEM_SIZE
-* Total allocation of memory objects to a kernel (i.e., the sum of inputs, intermediate buffers, outputs of the kernel) should not exceed the available memory. For example, if you want to allocate a memory object to the device memory, the above restrictions should be met for the available device memory. Otherwise, the memory object should be allocated to host memory.
+* Allocation of a memory object should not exceed the available memory size obtained from `CL_DEVICE_GLOBAL_MEM_SIZE`
+* Total allocation of memory objects to a kernel (i.e., the sum of inputs, intermediate buffers, outputs of the kernel) should not exceed the target available memory. For example, if you want to allocate a memory object to the device memory, the above restrictions should be satisfied against the device memory. Otherwise, the memory object should be allocated to the host memory.
 
 ### Memory allocation API
 In GPU plugin, actual allocation for each allocation types is be done through [engine::allocate_memory](https://github.com/openvinotoolkit/openvino/blob/de47a3b4a4ba1f8464b85a665c4d58403e0d16b8/src/plugins/intel_gpu/include/intel_gpu/runtime/engine.hpp#L51) which
